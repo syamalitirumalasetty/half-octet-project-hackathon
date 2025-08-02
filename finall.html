@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mindful Student Space</title>
+  <style>
+  /* No need to import Great Vibes anymore — removed */
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #d0f0f7, #dafde2);
+    color: #3a4f42;
+    display: flex;
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .container {
+    display: flex;
+    width: 100%;
+    padding: 15px;
+    max-width: 1100px;
+    margin: auto;
+    gap: 20px;
+  }
+
+  .left-panel,
+  .right-panel {
+    flex: 1;
+    padding: 18px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(139, 194, 173, 0.4);
+    background: linear-gradient(145deg, #e6f7f0, #d0f5e8);
+    color: #3a4f42;
+  }
+
+  .left-panel h2,
+  .right-panel h3,
+  #screenTimeTracker h3 {
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+    font-size: 26px;
+    color: #5ca393;
+    margin-bottom: 14px;
+  }
+
+  .left-panel select,
+  .left-panel textarea,
+  .left-panel input[type="number"] {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 12px;
+    border: 1.5px solid #a8d6c2;
+    background: #f0fcf9;
+    color: #3a4f42;
+    margin-bottom: 10px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: border-color 0.3s ease;
+  }
+
+  .left-panel select:focus,
+  .left-panel textarea:focus,
+  .left-panel input[type="number"]:focus {
+    outline: none;
+    border-color: #5ca393;
+    background: #e1fdf2;
+  }
+
+  .left-panel textarea {
+    resize: vertical;
+    min-height: 70px;
+    font-size: 13px;
+  }
+
+  .left-panel button {
+    padding: 8px 20px;
+    background: linear-gradient(145deg, #a5d6a7, #81c784);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #1e3932;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 0 10px #b2ebf2cc;
+    transition: background 0.3s ease;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .left-panel button:hover {
+    background: linear-gradient(145deg, #81c784, #a5d6a7);
+    box-shadow: 0 0 15px #aed9e0cc;
+  }
+
+  .quote-box {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e0f2f1;
+    border-left: 5px solid #aed9e0;
+    font-style: italic;
+    border-radius: 12px;
+    min-height: 60px;
+    font-size: 14px;
+    color: #4b636e;
+    user-select: none;
+    box-shadow: 0 0 10px #b2dfdbaa inset;
+  }
+
+  #screenTimeFeedback {
+    min-height: 48px;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    transition: color 0.3s ease;
+    user-select: none;
+  }
+
+  #screenTimeBarContainer {
+    margin-top: 10px;
+    background: #c8e6c9;
+    border-radius: 15px;
+    height: 18px;
+    width: 100%;
+    max-width: 300px;
+    box-shadow: 0 0 8px #aed9e0 inset;
+  }
+
+  #screenTimeBar {
+    height: 100%;
+    width: 0;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #a5d6a7cc, #81c784cc);
+    transition: width 0.5s ease, background 0.5s ease;
+    box-shadow: 0 0 12px #aed9e0aa;
+  }
+
+  #screenTimeTracker small {
+    color: #6c8b75;
+    margin-top: 4px;
+    display: block;
+    font-size: 0.8rem;
+    user-select: none;
+  }
+
+  .game-box {
+    background: #e8f5e9;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 6px 15px rgba(160, 214, 180, 0.5);
+    color: #40514e;
+  }
+
+  .game-box h4 {
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #4b636e;
+  }
+
+  .grid {
+    display: grid;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .grid#memoryGame {
+    grid-template-columns: repeat(4, 50px);
+  }
+
+  .grid#whackGame {
+    grid-template-columns: repeat(4, 50px);
+    margin-top: 10px;
+  }
+
+  .grid#puzzleGame {
+    grid-template-columns: repeat(3, 50px);
+    margin-top: 10px;
+  }
+
+  .card,
+  .mole,
+  .tile {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(145deg, #d4f0e0, #c8e6c9);
+    border-radius: 10px;
+    box-shadow: 0 0 8px #aed9e0 inset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #40514e;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s ease;
+  }
+
+  .card:hover,
+  .mole:hover,
+  .tile:hover {
+    background: linear-gradient(145deg, #a5d6a7, #81c784);
+    box-shadow: 0 0 15px #b2ebf2;
+    color: #1e3932;
+  }
+
+  button {
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+.falling-flower {
+  position: fixed;
+  top: -50px;
+  font-size: 24px;
+  pointer-events: none;
+  animation: fall 8s linear infinite;
+  z-index: 999;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+</style>
+
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>How are you feeling today?</h2>
+      <select id="feelingCategory">
+        <option value="academics">Academics</option>
+        <option value="emotional">Emotional</option>
+        <option value="social">Social</option>
+      </select>
+      <textarea id="feelingsInput" placeholder="Type your worries or feelings..."></textarea>
+      <button onclick="respondToFeelings()">Get Motivation</button>
+      <div class="quote-box" id="quoteDisplay">Your quote will appear here ❤️</div>
+	<br>
+      <!-- Screen Time Tracker -->
+      <div id="screenTimeTracker">
+        <h3>⏰ Screen Time Tracker</h3>
+        <label for="screenTimeInput">Enter today's screen time (minutes):</label>
+	 <br> <br>
+        <input
+          type="number"
+          id="screenTimeInput"
+          min="0"
+          max="600"
+          placeholder="e.g. 90"
+        /> <br> <br> 
+        <button onclick="logScreenTime()">Log Time</button>
+        <div id="screenTimeFeedback"></div>
+        <div id="screenTimeBarContainer">
+          <div id="screenTimeBar"></div>
+        </div>
+        <small>Recommended max: 120 minutes per day</small>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <h3>🧠 Mindful Mini Games</h3>
+
+      <div class="game-box">
+        <h4>1. Memory Match Game</h4>
+        <div id="memoryGame" class="grid"></div>
+      </div>
+
+      <div class="game-box">
+        <h4>2. Whack-a-Mole Game</h4>
+        <button onclick="startWhackGame()">Play Now</button>
+<button
+  onclick="resetWhackGame()"
+  style="margin-left:10px; background-color:#F58B76; color: #fff;"
+>
+  Reset
+</button> <br> <br>
+
+        <p>
+          Score: <span id="score">0</span> | Time Left:
+          <span id="timeLeft">30</span>s
+        </p> <br> 
+        <p>🏆 High Score: <span id="highScore">0</span></p>
+        <div class="grid" id="whackGame"></div>
+      </div>
+
+      <div class="game-box">
+        <h4>3. Mood Puzzle Game</h4>
+        <div id="puzzleGame" class="grid"></div>
+        <canvas class="confetti" id="confettiCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Motivation Quotes
+    const quotes = {
+      academics: [
+        "Your effort matters more than the result.",
+        "Grades don’t define your intelligence or worth.",
+        "You’re learning, and that’s what truly counts.",
+      ],
+      emotional: [
+        "Your emotions are valid and important.",
+        "Healing takes time — be kind to yourself.",
+        "It's brave to feel, and brave to share.",
+      ],
+      social: [
+        "You are enough just as you are.",
+        "Not everyone will understand you — and that’s okay.",
+        "Surround yourself with those who lift you up.",
+      ],
+    };
+    function respondToFeelings() {
+      const category = document.getElementById("feelingCategory").value;
+      const quote =
+        quotes[category][Math.floor(Math.random() * quotes[category].length)];
+      document.getElementById("quoteDisplay").innerText = quote;
+    }
+
+    // Screen Time Tracker
+    const recommendedMax = 120; // minutes
+    function logScreenTime() {
+      const input = document.getElementById("screenTimeInput");
+      const feedback = document.getElementById("screenTimeFeedback");
+      const bar = document.getElementById("screenTimeBar");
+      const val = parseInt(input.value);
+
+      if (isNaN(val) || val < 0) {
+        feedback.style.color = "#f08080";
+        feedback.textContent = "Please enter a valid positive number.";
+        bar.style.width = "0";
+        return;
+      }
+      if (val > 600) {
+        feedback.style.color = "#f08080";
+        feedback.textContent = "Whoa! That’s quite a lot. Try to take breaks.";
+      }
+
+      if (val <= recommendedMax) {
+        feedback.style.color = "#a3f7b5";
+        feedback.textContent = `Great job! Your screen time is within the healthy limit. 🎉`;
+      } else {
+        feedback.style.color = "#f4a2a2";
+        const overBy = val - recommendedMax;
+        feedback.textContent = `Try to reduce screen time by ${overBy} minutes for better focus and wellbeing. 💡`;
+      }
+
+      let widthPercent = (val / recommendedMax) * 100;
+      if (widthPercent > 150) widthPercent = 150;
+      bar.style.width = widthPercent + "%";
+
+      if (val <= recommendedMax) {
+        bar.style.background = `linear-gradient(90deg, #7cffa3cc, #57d78ccc)`;
+      } else {
+        bar.style.background = `linear-gradient(90deg, #f46666cc, #f4a2a2cc)`;
+      }
+    }
+
+    // Memory Match Game with Emojis
+    const emojis = ["🍎", "🐶", "🌟", "🎈", "🍕", "🎵", "🚀", "🧸"];
+    const memoryGame = document.getElementById("memoryGame");
+    let memoryCards = [...emojis, ...emojis].sort(() => 0.5 - Math.random());
+    let firstCard = null,
+      secondCard = null;
+    memoryCards.forEach((val) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.dataset.value = val;
+      card.innerText = "";
+      card.onclick = () => {
+        if (card.innerText || secondCard) return;
+        card.innerText = val;
+        if (!firstCard) firstCard = card;
+        else {
+          secondCard = card;
+          if (firstCard.dataset.value === secondCard.dataset.value) {
+            firstCard = secondCard = null;
+          } else {
+            setTimeout(() => {
+              firstCard.innerText = secondCard.innerText = "";
+              firstCard = secondCard = null;
+            }, 800);
+          }
+        }
+      };
+      memoryGame.appendChild(card);
+    });
+
+    // Whack-a-Mole Game
+    const whackGame = document.getElementById("whackGame");
+    let score = 0,
+      timeLeft = 30,
+      interval = null,
+      moleIndex = -1;
+    let highScore = 0;
+
+    const whackSound = new Audio(
+      "https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"
+    );
+
+    function startWhackGame() {
+      score = 0;
+      timeLeft = 30;
+      document.getElementById("score").innerText = score;
+      document.getElementById("timeLeft").innerText = timeLeft;
+      if (interval) clearInterval(interval);
+
+      whackGame.innerHTML = "";
+      for (let i = 0; i < 12; i++) {
+        const mole = document.createElement("div");
+        mole.className = "mole";
+        mole.innerText = "";
+        mole.onclick = () => {
+          if (i === moleIndex && timeLeft > 0) {
+            score++;
+            whackSound.play();
+            document.getElementById("score").innerText = score;
+          }
+        };
+        whackGame.appendChild(mole);
+      }
+
+      moleIndex = -1;
+
+      interval = setInterval(() => {
+        if (moleIndex >= 0) whackGame.children[moleIndex].innerText = "";
+        moleIndex = Math.floor(Math.random() * 12);
+        whackGame.children[moleIndex].innerText = "🐹";
+        timeLeft--;
+        document.getElementById("timeLeft").innerText = timeLeft;
+        if (score > highScore) {
+          highScore = score;
+          document.getElementById("highScore").innerText = highScore;
+        }
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          alert(`Time's up! Your score: ${score}`);
+          moleIndex = -1;
+        }
+      }, 1000);
+    }
+
+    function resetWhackGame() {
+      clearInterval(interval);
+      score = 0;
+      timeLeft = 30;
+      document.getElementById("score").innerText = score;
+      document.getElementById("timeLeft").innerText = timeLeft;
+      moleIndex = -1;
+      whackGame.innerHTML = "";
+    }
+
+    // Mood Puzzle Game
+
+    function shufflePuzzle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    const puzzleGame = document.getElementById("puzzleGame");
+    let tiles = [];
+
+    function initPuzzle() {
+      tiles = [...Array(8).keys()].map((i) => i + 1);
+      tiles.push("");
+      shufflePuzzle(tiles);
+      drawPuzzle();
+    }
+
+    function drawPuzzle() {
+      puzzleGame.innerHTML = "";
+      tiles.forEach((val, i) => {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.innerText = val;
+        tile.onclick = () => moveTile(i);
+        puzzleGame.appendChild(tile);
+      });
+    }
+
+    function moveTile(i) {
+      const blank = tiles.indexOf("");
+      const canMove =
+        (i === blank - 1 && blank % 3 !== 0) ||
+        (i === blank + 1 && blank % 3 !== 2) ||
+        i === blank - 3 ||
+        i === blank + 3;
+
+      if (canMove) {
+        [tiles[i], tiles[blank]] = [tiles[blank], tiles[i]];
+        drawPuzzle();
+
+        if (
+          tiles.slice(0, 8).every((val, idx) => val === idx + 1) &&
+          tiles[8] === ""
+        ) {
+          launchConfetti();
+          setTimeout(() => alert("✨ Congratulations! You solved the puzzle! ✨"), 400);
+        }
+      }
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 100 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 4,
+        c: `hsl(${Math.random() * 360}, 100%, 50%)`,
+        s: Math.random() * 5 + 2,
+      }));
+      let frame;
+      const draw = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of pieces) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.c;
+          ctx.fill();
+          p.y += p.s;
+          if (p.y > canvas.height) p.y = 0;
+        }
+        frame = requestAnimationFrame(draw);
+      };
+      draw();
+      setTimeout(() => cancelAnimationFrame(frame), 3000);
+    }
+
+    initPuzzle();
+function createFallingFlower() {
+  const flower = document.createElement("div");
+  flower.className = "falling-flower";
+  flower.innerText = "🌸";
+
+  // Randomly position flowers near left or right side
+  const side = Math.random() < 0.5 ? 'left' : 'right';
+  flower.style[side] = `${Math.random() * 40}px`; // 0–40px from edge
+  flower.style.fontSize = `${Math.random() * 16 + 20}px`; // 20–36px
+
+  document.body.appendChild(flower);
+
+  // Remove flower after animation ends
+  setTimeout(() => {
+    flower.remove();
+  }, 8000);
+}
+
+// Call it every 400ms
+setInterval(createFallingFlower, 400);
+
+  </script>
+</body>
+</html>
